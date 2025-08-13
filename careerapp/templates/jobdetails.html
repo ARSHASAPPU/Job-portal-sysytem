@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Details - CareerConnect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #000000, #434343);
+            color: #ffffff;
+        }
+        
+        .nav-bar {
+            background: rgba(0,0,0,0.7);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .nav-bar .toggle-button {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .nav-bar .toggle-button div {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+        
+        .nav-bar nav {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-bar a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-bar a:hover {
+            color: #3b82f6;
+        }
+
+        .job-details-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            width: 900px;
+            max-width: 90%;
+            margin: 30px auto;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #3b82f6; /* Bright blue for the title */
+        }
+
+        .job-title {
+            color: #3b82f6;
+            margin-bottom: 10px;
+        }
+
+        .job-info {
+            margin-bottom: 20px;
+        }
+
+        .job-info p {
+            margin: 5px 0;
+            color: #e5e7eb;
+        }
+
+        .job-description {
+            margin: 20px 0;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .nav-bar nav {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                background: rgba(0,0,0,0.7);
+                z-index: 1;
+            }
+
+            .nav-bar nav.active {
+                display: flex;
+            }
+
+            .nav-bar .toggle-button {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="nav-bar">
+        <h1>CareerConnect</h1>
+        <div class="toggle-button" id="toggle-button">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <nav id="nav-links">
+            <a href="home.html">Home</a>
+            <a href="profile.html">Profile</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="application-history.html">Application History</a>
+            <a href="logout.html">Logout</a>
+        </nav>
+    </header>
+    
+    <div class="job-details-container">
+        <h2 class="job-title">Frontend Developer</h2>
+        
+        <div class="job-info">
+            <p><strong>Company:</strong> Google</p>
+            <p><strong>Location:</strong> Mountain View, CA</p>
+            <p><strong>Experience Required:</strong> 2+ years</p>
+            <p><strong>Salary:</strong> $100,000 - $120,000</p>
+        </div>
+
+        <div class="job-description">
+            <h3>Job Description</h3>
+            <p>We are looking for a talented Frontend Developer to join our team. You will be responsible for building the client-side of our web applications. You should be able to translate our company and customer needs into functional and appealing interactive applications.</p>
+        </div>
+
+        <div class="job-requirements">
+            <h3>Requirements</h3>
+            <ul>
+                <li>Proficient in HTML, CSS, and JavaScript</li>
+                <li>Experience with React or Angular</li>
+                <li>Understanding of REST APIs</li>
+                <li>Strong problem-solving skills</li>
+            </ul>
+        </div>
+
+        <button>Apply Now</button>
+        <button onclick="window.history.back();">Back to Listings</button>
+    </div>
+
+    <script>
+        const toggleButton = document.getElementById('toggle-button');
+        const navLinks = document.getElementById('nav-links');
+
+        toggleButton.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

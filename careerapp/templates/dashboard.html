@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Seeker Dashboard - CareerConnect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #000000, #434343);
+            color: #ffffff;
+        }
+        
+        .nav-bar {
+            background: rgba(0,0,0,0.7);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .nav-bar .toggle-button {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .nav-bar .toggle-button div {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+        
+        .nav-bar nav {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-bar a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-bar a:hover {
+            color: #3b82f6;
+        }
+
+        .dashboard-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            width: 900px;
+            max-width: 90%;
+            margin: 30px auto;
+        }
+
+        .stats-container {
+            display: flex;
+            gap: 10px;
+            justify-content: space-between;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 8px;
+            width: 30%;
+            text-align: center;
+        }
+
+        .dashboard-section {
+            margin: 40px 0;
+        }
+        
+        .job-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .job-card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .job-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .job-card h4 {
+            color: #3b82f6;
+            margin: 0 0 5px;
+        }
+        
+        .job-card p {
+            color: #e5e7eb;
+            margin: 0 0 15px;
+            font-size: 0.9em;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #3b82f6; /* Bright blue for the title */
+        }
+
+        .application-list {
+            margin-top: 20px;
+        }
+        
+        .application-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        
+        .application-item h4 {
+            margin: 0 0 5px;
+            color: white;
+        }
+        
+        .application-item p {
+            margin: 0 0 5px;
+            color: #e5e7eb;
+            font-size: 0.9em;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.8em;
+            font-weight: 500;
+        }
+
+        .status-review {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+        }
+        
+        .status-scheduled {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+        
+        .status-rejected {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .nav-bar nav {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                background: rgba(0,0,0,0.7);
+                z-index: 1;
+            }
+
+            .nav-bar nav.active {
+                display: flex;
+            }
+
+            .nav-bar .toggle-button {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="nav-bar">
+        <h1>CareerConnect</h1>
+        <div class="toggle-button" id="toggle-button">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <nav id="nav-links">
+            <a href="home.html">Home</a>
+            <a href="job-listings.html">Job Listings</a>
+            <a href="profile.html">Profile</a>
+            <a href="application-history.html">Application History</a>
+            <a href="logout.html">Logout</a>
+        </nav>
+    </header>
+    
+    <div class="dashboard-container">
+        <h2>Welcome Back, [Username]!</h2>
+        
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>Active Applications</h3>
+                <p>5</p>
+            </div>
+            <div class="stat-card">
+                <h3>Interviews</h3>
+                <p>2</p>
+            </div>
+            <div class="stat-card">
+                <h3>Profile Strength</h3>
+                <p>85%</p>
+            </div>
+        </div>
+
+        <div class="dashboard-section">
+            <h3>Recommended For You</h3>
+            <div class="job-cards">
+                <div class="job-card">
+                    <h4>Frontend Developer</h4>
+                    <p>Google • Mountain View, CA</p>
+                    <button class="apply-btn">View Details</button>
+                </div>
+                <div class="job-card">
+                    <h4>UX Designer</h4>
+                    <p>Amazon • Seattle, WA</p>
+                    <button class="apply-btn">View Details</button>
+                </div>
+                <div class="job-card">
+                    <h4>Data Scientist</h4>
+                    <p>Facebook • Menlo Park, CA</p>
+                    <button class="apply-btn">View Details</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard-section">
+            <h3>Recent Applications</h3>
+            <div class="application-list">
+                <div class="application-item">
+                    <h4>Frontend Developer</h4>
+                    <p>Google • Applied May 15</p>
+                    <span class="status-badge status-review">In Review</span>
+                </div>
+                <div class="application-item">
+                    <h4>UX Designer</h4>
+                    <p>Amazon • Applied May 10</p>
+                    <span class="status-badge status-scheduled">Interview Scheduled</span>
+                </div>
+                <div class="application-item">
+                    <h4>Data Scientist</h4>
+                    <p>Facebook • Applied May 5</p>
+                    <span class="status-badge status-rejected">Rejected</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const toggleButton = document.getElementById('toggle-button');
+        const navLinks = document.getElementById('nav-links');
+
+        toggleButton.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+    
+</body>
+</html>
